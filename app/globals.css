@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -23,4 +23,345 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+
+@import "tailwindcss";
+
+/* =====================================================
+   M-PESA DIRECT PAY
+   GLOBAL DESIGN SYSTEM
+
+   Change your colors here.
+   Components consume these CSS variables.
+===================================================== */
+
+:root {
+  color-scheme: light;
+
+  --background: #f2f6f5;
+  --foreground: #10251e;
+
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-soft: rgba(5, 150, 105, 0.12);
+  --primary-text: #ffffff;
+
+  --secondary: #0f766e;
+  --accent: #34d399;
+
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.15);
+
+  --muted: #64748b;
+  --muted-foreground: #94a3b8;
+
+  --success: #059669;
+  --danger: #e11d48;
+  --warning: #d97706;
+
+  --glass-background: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+
+  --nav-background: rgba(255, 255, 255, 0.72);
+
+  --input-background: rgba(255, 255, 255, 0.65);
+  --input-border: rgba(148, 163, 184, 0.25);
+
+  --shadow: 0 15px 45px rgba(15, 23, 42, 0.06);
+  --radius: 22px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #07130f;
+  --foreground: #ecfdf5;
+
+  --surface: rgba(15, 30, 24, 0.72);
+  --surface-strong: rgba(17, 40, 30, 0.92);
+  --surface-hover: rgba(30, 55, 43, 0.95);
+
+  --primary: #10b981;
+  --primary-hover: #34d399;
+  --primary-soft: rgba(16, 185, 129, 0.15);
+  --primary-text: #03271b;
+
+  --secondary: #2dd4bf;
+  --accent: #34d399;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --muted: #9caeaa;
+  --muted-foreground: #71847e;
+
+  --success: #34d399;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+
+  --glass-background: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.13);
+
+  --nav-background: rgba(8, 24, 17, 0.78);
+
+  --input-background: rgba(255, 255, 255, 0.045);
+  --input-border: rgba(255, 255, 255, 0.11);
+
+  --shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =====================================================
+   AMBIENT LIQUID BACKGROUND
+===================================================== */
+
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(16, 185, 129, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 95% 90%,
+      rgba(20, 184, 166, 0.08),
+      transparent 35%
+    );
+}
+
+.dark .ambient-background {
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(5, 150, 105, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 95% 90%,
+      rgba(14, 165, 233, 0.10),
+      transparent 35%
+    );
+}
+
+.ambient-orb {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.20;
+  animation: float 18s ease-in-out infinite alternate;
+}
+
+.orb-one {
+  background: #10b981;
+  top: -150px;
+  left: -100px;
+}
+
+.orb-two {
+  background: #0ea5e9;
+  right: -150px;
+  bottom: -100px;
+  animation-delay: -6s;
+}
+
+@keyframes float {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(35px, 40px);
+  }
+}
+
+/* =====================================================
+   LIQUID GLASS
+===================================================== */
+
+.glass {
+  background: var(--glass-background);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow);
+}
+
+.glass-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: var(--shadow);
+}
+
+.glass-nav {
+  background: var(--nav-background);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+.glass-input {
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+  background: var(--input-background);
+  border: 1px solid var(--input-border);
+  border-radius: 13px;
+  padding: 12px 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.glass-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* =====================================================
+   FLOATING NAVIGATION
+===================================================== */
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+/* =====================================================
+   GENERAL UTILITIES
+===================================================== */
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.bg-primary-soft {
+  background: var(--primary-soft);
+}
+
+.app-card {
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.page-animation {
+  animation: pageEnter 0.35s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 20px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 767px) {
+  .app-card {
+    padding: 17px;
+  }
+
+  /* Sidebar remains available as a mobile slide-out drawer. */
+  .desktop-sidebar {
+    display: flex;
+    width: min(280px, calc(100vw - 40px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
