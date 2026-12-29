@@ -285,7 +285,7 @@
 //   );
 // }
 
-
+//components/pages/BusinessProfile.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -304,11 +304,16 @@ import Input from "../ui/Input";
 import Button from "../ui/Button";
 import SectionHeader from "../ui/SectionHeader";
 
+
+
 import type {
   AccountUser,
   Business,
-  UpdateBusinessPayload,
 } from "@/types/auth";
+
+import type {
+  UpdateBusinessRequest,
+} from "@/types/businesses";
 
 type Props = {
   business: Business;
@@ -317,8 +322,8 @@ type Props = {
   onSelectBusiness: (business: Business) => void;
   onSave: (
     businessId: string,
-    updates: UpdateBusinessPayload
-  ) => Promise<void> | void;
+    updates: UpdateBusinessRequest
+  ) => Promise<void>;
 };
 
 export default function BusinessProfile({
@@ -328,7 +333,7 @@ export default function BusinessProfile({
   onSelectBusiness,
   onSave,
 }: Props) {
-  const [form, setForm] = useState<UpdateBusinessPayload>({
+  const [form, setForm] = useState<UpdateBusinessRequest>({
     businessName: business.businessName,
     city: business.city || "",
     address: business.address || "",
@@ -352,17 +357,29 @@ export default function BusinessProfile({
     setError("");
   }, [business]);
 
-  const updateField = (
-    field: keyof UpdateBusinessPayload,
-    value: string
-  ) => {
-    setForm((previous) => ({
-      ...previous,
-      [field]: value,
-    }));
+  
+//   const updateField = (
+//   field: keyof UpdateBusinessRequest,
+//   value: string
+// ) => {
+//   setForm((previous: UpdateBusinessRequest) => ({
+//     ...previous,
+//     [field]: value,
+//   }));
 
-    setSaved(false);
-  };
+//   setSaved(false);
+// };
+
+
+const updateField = (
+  field: keyof UpdateBusinessRequest,
+  value: string
+) => {
+  setForm((prev) => ({
+    ...prev,
+    [field]: value,
+  }));
+};
 
   const handleSave = async (
     e: React.FormEvent<HTMLFormElement>
@@ -464,7 +481,7 @@ export default function BusinessProfile({
               </div>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-5">
+            {/* <form onSubmit={handleSave} className="space-y-5">
               <Input
                 label="Business Name"
                 value={form.businessName}
@@ -544,7 +561,95 @@ export default function BusinessProfile({
                 <Save size={16} />
                 {saving ? "Saving..." : "Save Changes"}
               </Button>
-            </form>
+            </form> */}
+
+
+
+<form onSubmit={handleSave} className="space-y-5">
+  <Input
+    label="Business Name"
+    name="businessName"
+    value={form.businessName}
+    onChange={(e) => updateField("businessName", e.target.value)}
+    required
+  />
+
+  <Input
+    label="Owner Name"
+    name="ownerName"
+    value={account.fullName}
+    disabled
+  />
+
+  <Input
+    label="Email Address"
+    name="email"
+    type="email"
+    value={account.email}
+    disabled
+  />
+
+  <Input
+    label="Phone Number"
+    name="phone"
+    value={account.phone}
+    disabled
+  />
+
+  <Input
+    label="City / Town"
+    name="city"
+    value={form.city}
+    onChange={(e) => updateField("city", e.target.value)}
+    placeholder="e.g. Eldoret"
+  />
+
+  <Input
+    label="Business Address"
+    name="address"
+    value={form.address}
+    onChange={(e) => updateField("address", e.target.value)}
+    placeholder="Enter business address"
+  />
+
+  <div className="space-y-2">
+    <label
+      htmlFor="business-description"
+      className="text-xs font-semibold text-muted"
+    >
+      Business Description
+    </label>
+
+    <textarea
+      id="business-description"
+      name="description"
+      value={form.description}
+      onChange={(e) => updateField("description", e.target.value)}
+      placeholder="Describe your business..."
+      rows={4}
+      className="glass-input w-full resize-none"
+    />
+  </div>
+
+  {error && (
+    <p className="text-xs text-rose-500 font-semibold">
+      {error}
+    </p>
+  )}
+
+  {saved && (
+    <p className="text-xs text-emerald-500 font-semibold flex items-center gap-2">
+      <CheckCircle2 size={15} />
+      Business profile updated successfully.
+    </p>
+  )}
+
+  <Button type="submit" disabled={saving}>
+    <Save size={16} />
+    {saving ? "Saving..." : "Save Changes"}
+  </Button>
+</form>
+
           </GlassCard>
         </div>
 
@@ -587,11 +692,18 @@ export default function BusinessProfile({
                   </p>
 
                   <p className="text-sm font-extrabold">
-                    {business.wallet.currency}{" "}
+                    {/* {business.wallet.currency}{" "}
                     {Number(business.wallet.balance).toLocaleString(
                       "en-KE",
                       { minimumFractionDigits: 2 }
-                    )}
+                    )} */}
+                    {business.wallet
+  ? `${business.wallet.currency} ${Number(
+      business.wallet.balance
+    ).toLocaleString("en-KE", {
+      minimumFractionDigits: 2,
+    })}`
+  : "Wallet unavailable"}
                   </p>
                 </div>
               </div>
